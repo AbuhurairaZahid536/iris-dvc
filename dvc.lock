@@ -1,0 +1,29 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python prepare.py
+    outs:
+    - path: data/iris.csv
+      md5: 4d301abed5efe50eccda350cde38e0eb
+      size: 2928
+  train:
+    cmd: python train.py
+    deps:
+    - path: data/iris.csv
+      md5: 4d301abed5efe50eccda350cde38e0eb
+      size: 2928
+    - path: train.py
+      md5: b58d545266aafb0bab817fe77cf34610
+      size: 1627
+    params:
+      params.yaml:
+        split.test_size: 0.2
+        train.n_estimators: 100
+        train.random_state: 42
+    outs:
+    - path: metrics/eval.json
+      md5: 9a0379eaa11dd7b9e9995a62a5f21656
+      size: 17
+    - path: model/model.pkl
+      md5: 6c94fdb4ac87f50301f51e0ea5094fcb
+      size: 176376
